@@ -1,10 +1,42 @@
-Using /home/alina/ansible/ansible.cfg as config file
 
 PLAY [Install and configure WordPress] *****************************************
 
 TASK [Gathering Facts] *********************************************************
-fatal: [debian]: UNREACHABLE! => {"changed": false, "msg": "Failed to connect to the host via ssh: alina@192.168.56.101: Permission denied (publickey,password).", "unreachable": true}
+ok: [debian]
+
+TASK [Update apt cache] ********************************************************
+ok: [debian]
+
+TASK [Install Apache, MariaDB and PHP] *****************************************
+ok: [debian]
+
+TASK [Start and enable Apache] *************************************************
+ok: [debian]
+
+TASK [Start and enable MariaDB] ************************************************
+ok: [debian]
+
+TASK [Create WordPress database] ***********************************************
+ok: [debian]
+
+TASK [Create WordPress database user] ******************************************
+[WARNING]: Option column_case_sensitive is not provided. The default is now
+false, so the column's name will be uppercased. The default will be changed to
+true in community.mysql 4.0.0.
+ok: [debian]
+
+TASK [Create WordPress directory] **********************************************
+ok: [debian]
+
+TASK [Download WordPress] ******************************************************
+ok: [debian]
+
+TASK [Extract WordPress] *******************************************************
+skipping: [debian]
+
+TASK [Set WordPress permissions] ***********************************************
+ok: [debian]
 
 PLAY RECAP *********************************************************************
-debian                     : ok=0    changed=0    unreachable=1    failed=0    skipped=0    rescued=0    ignored=0   
+debian                     : ok=10   changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
 
