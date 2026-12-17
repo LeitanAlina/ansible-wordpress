@@ -1,28 +1,132 @@
-﻿# Ansible WordPress Deployment
+﻿\# Автоматическое развёртывание WordPress с помощью Ansible
 
-## Project description
-Automated installation and configuration of WordPress on Debian 12 using Ansible.
 
-## Technologies
-- Ubuntu Server 22.04
-- Debian 12
-- Ansible 2.15
-- Apache2
-- MariaDB
-- PHP
-- WordPress
 
-## Project structure
-- ansible.cfg - Ansible configuration
-- inventory/ - Server inventory
-- playbook.yml - Main playbook
-- vars/ - Project variables
-- logs/ - Execution logs
+\## Описание проекта
 
-## Deployment
-Run the playbook:
 
-ansible-playbook -i inventory/hosts.yml playbook.yml
 
-## Result
-WordPress successfully installed and accessible through a web browser.
+Проект предназначен для автоматической установки и настройки WordPress на сервере Debian 12 с использованием Ansible.
+
+
+
+Управление выполняется с отдельной виртуальной машины под управлением Ubuntu Server 22.04.
+
+
+
+\## Используемые технологии
+
+
+
+\- Ubuntu Server 22.04 — управляющая машина.
+
+\- Debian 12 — целевой сервер.
+
+\- Ansible Core 2.15 — автоматизация настройки сервера.
+
+\- Apache2 — веб-сервер.
+
+\- MariaDB — система управления базами данных.
+
+\- PHP — серверный язык программирования.
+
+\- WordPress — система управления содержимым сайта.
+
+
+
+\## Структура проекта
+
+
+
+\- `ansible.cfg` — конфигурация Ansible.
+
+\- `inventory/hosts.yml` — список управляемых серверов.
+
+\- `playbook.yml` — основной сценарий автоматической установки.
+
+\- `vars/main.yml` — переменные проекта (не публикуется).
+
+\- `vars/main.example.yml` — пример файла переменных.
+
+\- `logs/` — журналы выполнения Ansible.
+
+\- `screenshots/` — скриншоты процесса установки и результата.
+
+
+
+\## Что выполняет Playbook
+
+
+
+1\. Обновляет список пакетов APT.
+
+2\. Устанавливает Apache2, MariaDB и необходимые PHP-пакеты.
+
+3\. Запускает и добавляет Apache2 и MariaDB в автозагрузку.
+
+4\. Создаёт базу данных WordPress.
+
+5\. Создаёт пользователя базы данных и назначает ему права.
+
+6\. Создаёт директорию для WordPress.
+
+7\. Загружает и распаковывает WordPress.
+
+8\. Настраивает права доступа к файлам.
+
+
+
+После развёртывания первоначальная настройка WordPress завершается через веб-интерфейс.
+
+
+
+\## Подготовка к запуску
+
+
+
+1\. Установить Ansible на управляющую машину.
+
+2\. Установить необходимую коллекцию:
+
+
+
+&#x20;  `ansible-galaxy collection install community.mysql:==3.8.0`
+
+
+
+3\. Создать рабочий файл переменных:
+
+
+
+&#x20;  `cp vars/main.example.yml vars/main.yml`
+
+
+
+4\. Указать собственный пароль базы данных в `vars/main.yml`.
+
+5\. Проверить IP-адрес целевого сервера в `inventory/hosts.yml`.
+
+
+
+\## Запуск
+
+
+
+Выполнить команду:
+
+
+
+`ansible-playbook playbook.yml`
+
+
+
+\## Результат
+
+
+
+WordPress успешно установлен на Debian 12. Веб-сервер Apache2 и база данных MariaDB запущены. Сайт доступен через браузер по адресу целевого сервера.
+
+
+
+Выполнение Playbook завершается без ошибок.
+
