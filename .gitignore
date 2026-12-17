@@ -1,0 +1,6 @@
+vars/main.yml
+ansible-venv/
+__pycache__/
+*.pyc
+logs/*
+!logs/.gitkeep

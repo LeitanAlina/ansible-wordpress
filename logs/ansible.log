@@ -1,0 +1,10 @@
+Using /home/alina/ansible/ansible.cfg as config file
+
+PLAY [Install and configure WordPress] *****************************************
+
+TASK [Gathering Facts] *********************************************************
+fatal: [debian]: UNREACHABLE! => {"changed": false, "msg": "Failed to connect to the host via ssh: alina@192.168.56.101: Permission denied (publickey,password).", "unreachable": true}
+
+PLAY RECAP *********************************************************************
+debian                     : ok=0    changed=0    unreachable=1    failed=0    skipped=0    rescued=0    ignored=0   
+
